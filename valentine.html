@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffc9e3 50%, #ffd6eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255, 255, 255, 0.03) 80px, rgba(255, 255, 255, 0.03) 160px),
+                repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255, 255, 255, 0.03) 80px, rgba(255, 255, 255, 0.03) 160px);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            font-size: 60px;
+            color: rgba(255, 255, 255, 0.15);
+            line-height: 80px;
+            word-spacing: 40px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 50px 60px;
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 16px rgba(0, 0, 0, 0.1),
+                inset 0 2px 4px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            text-align: center;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            border-radius: 20px 20px 0 0;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.1);
+        }
+
+        .question {
+            color: #555;
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 100px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Pacifico', cursive;
+            box-shadow: 
+                0 4px 8px rgba(0, 0, 0, 0.15),
+                inset 0 1px 2px rgba(255, 255, 255, 0.5);
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #d63384 100%);
+            color: white;
+            padding: 25px 60px;
+            font-size: 1.8em;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(214, 51, 132, 0.3);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #e0e0e0 0%, #b0b0b0 100%);
+            color: #333;
+            padding: 10px 20px;
+            font-size: 0.9em;
+            position: absolute;
+            transition: all 0.15s ease-out;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .response {
+            margin-top: 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #d63384;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .response.show {
+            opacity: 1;
+        }
+
+        .photo-container {
+            margin-top: 30px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            max-width: 100%;
+        }
+
+        .photo-container.show {
+            opacity: 1;
+        }
+
+        .photo-container img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(214, 51, 132, 0.3);
+        }
+
+        .buttons.hidden {
+            display: none;
+        }
+
+        h1.hidden {
+            display: none;
+        }
+
+        .hearts {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .hearts.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts" id="hearts">♥ ♥ ♥</div>
+        <h1 id="question">Will you be my Valentine?</h1>
+        <div class="buttons" id="buttons">
+            <button class="yes-btn" onclick="handleYes()">Yes! ♥</button>
+            <button class="no-btn" onclick="handleNo()">No</button>
+        </div>
+        <div class="response" id="response"></div>
+        <div class="photo-container" id="photoContainer">
+            <img src="couple-photo.jpg" alt="Our photo together">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.querySelector('.no-btn');
+        const container = document.querySelector('.container');
+        
+        // Initialize no button position
+        let noBtnX = 200;
+        let noBtnY = 0;
+        let targetX = 200;
+        let targetY = 0;
+        noBtn.style.left = noBtnX + 'px';
+        noBtn.style.top = noBtnY + 'px';
+
+        // Smooth animation loop
+        function animateButton() {
+            // Smoothly interpolate towards target position
+            noBtnX += (targetX - noBtnX) * 0.2;
+            noBtnY += (targetY - noBtnY) * 0.2;
+            
+            noBtn.style.left = noBtnX + 'px';
+            noBtn.style.top = noBtnY + 'px';
+            
+            requestAnimationFrame(animateButton);
+        }
+        animateButton();
+
+        document.addEventListener('mousemove', function(e) {
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+            
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            const distanceX = btnCenterX - mouseX;
+            const distanceY = btnCenterY - mouseY;
+            const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+            
+            // If mouse is within 120px, move the button away
+            if (distance < 120) {
+                const containerRect = container.getBoundingClientRect();
+                const maxX = containerRect.width - rect.width - 40;
+                const maxY = 150;
+                const minY = -150;
+                
+                // Calculate new target position away from mouse
+                targetX = Math.max(-100, Math.min(maxX, targetX + (distanceX / distance) * 60));
+                targetY = Math.max(minY, Math.min(maxY, targetY + (distanceY / distance) * 60));
+            }
+        });
+
+        function handleYes() {
+            const response = document.getElementById('response');
+            const hearts = document.getElementById('hearts');
+            const photoContainer = document.getElementById('photoContainer');
+            const buttons = document.getElementById('buttons');
+            const question = document.getElementById('question');
+            
+            // Hide buttons and question
+            buttons.classList.add('hidden');
+            question.classList.add('hidden');
+            
+            // Show response, hearts, and photo
+            response.textContent = "Yay! I'm so happy! ♥";
+            response.classList.add('show');
+            hearts.classList.add('show');
+            
+            setTimeout(() => {
+                photoContainer.classList.add('show');
+            }, 500);
+            
+            // Add some confetti effect
+            createConfetti();
+        }
+
+        function handleNo() {
+            const response = document.getElementById('response');
+            response.textContent = "Are you sure?";
+            response.classList.add('show');
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#d63384', '#ffb3d9', '#ff85b3'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '1000';
+                    document.body.appendChild(confetti);
+
+                    const fall = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 2000 + Math.random() * 1000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    });
+
+                    fall.onfinish = () => confetti.remove();
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
